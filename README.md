@@ -6,6 +6,6 @@
 | stoichiometry.py | Hamda Tahir |
 | savings.py | Junaid Iqbal |
 | optimiser.py | Eman Fatima |
-| flue_gas.py |  |
+| flue_gas.py | Saba Younas |
 | losses.py |  |
 | main.py + README |  |
