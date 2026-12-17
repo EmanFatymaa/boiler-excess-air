@@ -7,5 +7,5 @@
 | savings.py | Junaid Iqbal |
 | optimiser.py | Eman Fatima |
 | flue_gas.py | Saba Younas |
-| losses.py |  |
-| main.py + README |  |
+| losses.py | Abdul Samad khan |
+| main.py + README | Muhammad Awais Raza Attari |
