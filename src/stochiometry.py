@@ -1,4 +1,3 @@
-
 AIR_RATIO = 3.76
 
 fuel = {
