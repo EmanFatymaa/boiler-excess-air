@@ -119,3 +119,16 @@ def fuel_properties(fuel):
         "Water": water,
         "LHV": LHV
     }
+print("FUEL VALIDATION:", validate_fuel(fuel))
+
+print("THEORETICAL OXYGEN:",
+      theoretical_oxygen(fuel))
+
+print("THEORETICAL AIR:",
+      theoretical_air(fuel))
+
+print("COMBUSTION PRODUCTS:",
+      combustion_products(fuel, 20))
+
+print("FUEL PROPERTIES:",
+      fuel_properties(fuel))
