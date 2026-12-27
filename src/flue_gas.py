@@ -7,7 +7,7 @@
 # ────────────────────────────────────────────────────────────────────────
 # %%  [1]
 
-"""CHE-226 | Wet and dry flue gas composition.
+""" Wet and dry flue gas composition.
 """
 
 from math import isfinite
@@ -15,9 +15,7 @@ from numbers import Real
 import numpy as np
 
 
-# ============================================================
 # FUNCTION 1: INPUT VALIDATION
-# ============================================================
 
 def check_products(products):
     """Use mol on one common fuel basis.
@@ -108,9 +106,7 @@ def check_products(products):
     return moles
 
 
-# ============================================================
 # FUNCTION 2: FLUE GAS COMPOSITION
-# ============================================================
 
 def calculate_flue_gas(products):
     """Calculate mole percentages from balanced outlet amounts,
@@ -185,9 +181,7 @@ def calculate_flue_gas(products):
     }
 
 
-# ============================================================
 # FUNCTION 3: FORMATTED RESULT TABLE
-# ============================================================
 
 def print_composition(result, case=0):
     """Print a single operating condition.
@@ -223,9 +217,7 @@ def print_composition(result, case=0):
     print(f"Dry CO = {at(result['co_ppm_dry']):.3f} ppm")
 
 
-# ============================================================
 # SAMPLE CALCULATION
-# ============================================================
 
 if __name__ == "__main__":
 
