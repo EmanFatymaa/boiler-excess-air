@@ -1,12 +1,13 @@
+
 import pandas as pd
-from stoichiometry import fuel_properties, combustion_products
+from stoichiometry import combustion_products
 from optimiser import sweep, find_optimum
+from losses import flue_gas
 
 
 def calculate_savings(fuel, steam_load, fuel_price,
                       baseline_efficiency, optimum_efficiency,
                       hours=8000):
-
 
     if steam_load <= 0 or fuel_price < 0 or hours <= 0:
         raise ValueError("Invalid load, price or operating hours")
@@ -17,27 +18,24 @@ def calculate_savings(fuel, steam_load, fuel_price,
     if not (0 < optimum_efficiency <= 100):
         raise ValueError("Invalid optimum efficiency")
 
+    HHV = flue_gas(fuel, 0)[2]
 
-    LHV = fuel_properties(fuel)["LHV"]
-
+    if HHV <= 0:
+        raise ValueError("Fuel heating value must be positive")
 
     baseline_fuel = steam_load / (
-        (baseline_efficiency / 100) * LHV
+        (baseline_efficiency / 100) * HHV
     )
 
     optimum_fuel = steam_load / (
-        (optimum_efficiency / 100) * LHV
+        (optimum_efficiency / 100) * HHV
     )
-
 
     fuel_saved = baseline_fuel - optimum_fuel
 
-
     fuel_saved_m3 = fuel_saved * 3600 * hours * 0.022414
 
-
     cost_saved = fuel_saved_m3 * fuel_price
-
 
     products = combustion_products(fuel, 0)
     co2_per_mole = products["CO2"]
@@ -46,7 +44,6 @@ def calculate_savings(fuel, steam_load, fuel_price,
         fuel_saved * 3600 * hours *
         co2_per_mole * 44.01 / 1000
     )
-
 
     return {
         "Fuel Saved (m3/year)": fuel_saved_m3,
@@ -76,7 +73,6 @@ def sensitivity_study(fuel, t_stack, t_air, steam_load,
                 .abs().argmin()
             ]
 
-
             savings = calculate_savings(
                 fuel,
                 steam_load,
@@ -85,7 +81,6 @@ def sensitivity_study(fuel, t_stack, t_air, steam_load,
                 optimum["efficiency"]
             )
 
-          
             results.append({
                 "Stack Temperature": stack_temp,
                 "Air Temperature": air_temp,
