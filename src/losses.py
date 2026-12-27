@@ -65,8 +65,8 @@ def compute_losses(fuel, excess_air, t_stack, t_air, radiation_pct, co_params):
     stack_loss = 100 * sum(m * _cp(s, Tm) for s, m in wet.items()) * dT / hhv
     moisture_loss = 100 * wet["H2O"] * H_VAP / hhv
 
-    p = {"co_max_pct": 0.30, "co_tau": 4.0}    # EPA shape [3]
-    if co_params:
+    p = {"co_max_pct": 0.30, "co_tau": 4.0}    # assumed exponential curve, Exponential shape: CO rises sharply as excess air falls (see US patent 6,712,604). 
+    if co_params:                              # the constants 0.30 and 4.0 are our own assumptions, not values from that source.
         p.update(co_params)
     co_pct_dry = p["co_max_pct"] * math.exp(-max(ea, 0.0) / p["co_tau"])
 
