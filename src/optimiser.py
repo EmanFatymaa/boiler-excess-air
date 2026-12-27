@@ -16,7 +16,7 @@ def validate_excess_values(excess_values):
 
 
 def sweep(fuel, t_stack, t_air, radiation_pct=0.0, co_params=None,
-          excess_values=range(0, 51)):
+          excess_values=range(0, 101)):
 
     rows = []
 
